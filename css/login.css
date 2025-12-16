@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, var(--border-muted) 0%, var(--bg-dark) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.multi-tab-login {
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.multi-tab-login__logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.multi-tab-login__tabs {
+    display: flex;
+    gap: 15px;
+}
+
+.multi-tab-login__tab {
+    flex: 1;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.multi-tab-login__label {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background-color: var(--primary);
+    fill: var(--primary-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px 0 0 10px;
+    transition: all 0.3s ease;
+}
+
+
+.multi-tab-login__form-wrapper {
+    display: none;
+}
+
+.multi-tab-login__form-wrapper--active {
+    display: block;
+}
+
+.multi-tab-login__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:5px;
+}
+
+.multi-tab-login__field-wrapper {
+    width: 100%;
+}
+
+.multi-tab-login__error {
+    color: var(--danger) !important;
+    padding: 0 5px 0 5px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.multi-tab-login__input-wrapper {
+    width: 100%;
+    display: flex;
+    border-radius: 10px;
+    border: 0px !important;
+}
+
+.multi-tab-login__input {
+    padding: 12px 15px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    flex: 1;
+    border: 2px solid white;
+}
+
+.multi-tab-login__input:hover {
+    border: 2px solid var(--primary);
+    padding: 9px;
+}
+
+.multi-tab-login__input:focus {
+    outline: none;
+}
+
+.multi-tab-login__input-wrapper:has(input:focus) > label {
+    fill: var(--text-primary);
+}
+
+.multi-tab-login__input-wrapper:hover .multi-tab-login__label {
+    width: 56px;
+}
+
+.multi-tab-login__input-wrapper--incorrect label {
+    background-color: var(--danger);
+    fill: var(--danger-light);
+}
+
+form div.multi-tab-login__input-wrapper--incorrect input {
+    border: solid 2px var(--danger) !important;
+    background-color: var(--danger-light);
+    color: var(--danger);
+    font-weight: 800;
+}
+
+.multi-tab-login__submit-button {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    color: var(--text-primary) !important;
+}
+
+
