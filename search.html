@@ -1,0 +1,123 @@
+<!DocTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Клик | Поиск</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="Components/header.js" type="text/javascript" defer></script>
+        <script src="Components/footer.js" type="text/javascript" defer></script>
+        <script type="module" src="js/database.js"></script>
+        <script type="module" src="js/search.js"></script>
+    </head>
+    <body>
+        <header-component></header-component>
+        
+        <main>
+            <div class="content-container">
+                <aside class="filters common-container">
+                    <p class="filters__heading font-heading">Фильтры</p>
+
+                    <section class="filters__section">
+                        <div class="filters__header">
+                            <p class="filters__subheading font-subheading">Категория</p>
+                        </div>
+                        <div class="filters__breadcrumb-container">
+                            <ol class="filters__breadcrumb">
+                                <li><a href="/catalog/electronics">Электроника</a></li>
+                                <li><a href="/catalog/electronics/peripheral_devices">Периферийные устройства</a></li>
+                                <li><a href="/catalog/electronics/peripheral_devices/mouses">Мыши</a></li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="filters__section">
+                        <div class="filters__header">
+                            <p class="filters__subheading font-subheading">Цена</p>
+                        </div>
+                        <form class="filters__range-selector">
+                            <span class="font-muted">от</span>
+                            <input class="filters__range-value common-element" type="number" placeholder="0" aria-label="мин">
+                            <span class="font-muted">до</span>
+                            <input class="filters__range-value common-element" type="number" placeholder="9999" aria-label="макс">
+                        </form>
+                    </section>
+
+                    <section class="filters__section">
+                        <div class="filters__header">
+                            <p class="filters__subheading font-subheading">Срок доставки</p>
+                        </div>
+                        <form class="filters__range-selector">
+                            <span class="font-muted">до</span>
+                            <input class="filters__range-value common-element" type="number" placeholder="7" aria-label="макс">
+                            <span class="font-muted">дней</span>
+                        </form>
+                    </section>
+                </aside>
+                <div class="results-container">
+                    <div class="results__header">
+                        <div class="sort-dropdown">
+                            <button class="sort-dropdown__button interactable-element">Сортировка: По возрастанию цены</button>
+                            <div class="sort-dropdown__menu">
+                                <div class="sort-dropdown__option" data-sort="price_asc">По возрастанию цены</div>
+                                <div class="sort-dropdown__option" data-sort="price_desc">По убыванию цены</div>
+                                <div class="sort-dropdown__option" data-sort="delivery_asc">По сроку доставки</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        
+                    </div>
+                </div>
+            </div>
+            <footer-component></footer-component>
+        </main>
+        
+        <div id="footer"></div>
+        
+
+        <template id="product-card-template">
+            <a class="product-card common-container" href="">
+                <div class="product-card__image-container">
+                    <img class="product-card__image" src="" alt="" onerror="this.src='images/placeholder.png'">
+                    <div class="product-rating-overlay interactable-element">
+                        <span class="product-rating__value"></span>
+                        <span class="product-rating__count"></span>
+                    </div>
+                </div>
+                
+                <div class="product-card__content">
+                    <div class="product-card__row product-card__header">
+                        <span class="product-card__price font-heading"></span>
+                        <button class="product-card__cart-btn primary-element"></button>
+                    </div>
+
+                    <p class="product-card__name font-subheading"></p>
+
+                    <div class="product-card__specs interactable-element">
+                        <div class="specs-tooltip">
+                            <div class="specs-tooltip__content">
+                                <p>Все характеристики</p>
+                                <div class="specs-tooltip__list">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card__spec">
+                            <span class="product-card__spec-name"></span>
+                            <span class="product-card__spec-value"></span>
+                        </div>
+                        <div class="product-card__spec">
+                            <span class="product-card__spec-name"></span>
+                            <span class="product-card__spec-value"></span>
+                        </div>
+                        <div class="product-card__spec">
+                            <span class="product-card__spec-name"></span>
+                            <span class="product-card__spec-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </template>
+    </body>
+</html>
