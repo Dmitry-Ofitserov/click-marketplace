@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клик | Корзина</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="Components/header.js" type="text/javascript" defer></script>
+    <script src="Components/footer.js" type="text/javascript" defer></script>
+    <script src="js/database.js" type="module" defer></script>
+    <script src="js/cart.js" type="module" defer></script>
+</head>
+<body>
+<header-component></header-component>
+
+<main class="cart-page">
+    <div class="cart-container common-container">
+        <h1 class="cart-title font-heading">Корзина</h1>
+
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty" id="cart-empty">
+                <div class="cart-empty-content">
+                    <span class="cart-empty-icon">🛒</span>
+                    <span class="cart-empty-text">Ваша корзина пуста</span>
+                    <a href="home.html" class="cart-empty-button interactable-element">Перейти к покупкам</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary" id="cart-summary" style="display:none;">
+            <div class="cart-summary-row">
+                <span>Всего товаров:</span>
+                <span id="cart-total-items">0</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Общая стоимость:</span>
+                <span id="cart-total-price">0 ₽</span>
+            </div>
+            <button class="cart-buy-button primary-element" id="buy-button">
+                Купить все товары
+            </button>
+        </div>
+    </div>
+</main>
+
+<footer-component></footer-component>
+
+<template id="cart-item-template">
+    <div class="cart-item">
+        <img class="cart-item-image" src="" onerror="this.src='images/placeholder.png'">
+
+        <div class="cart-item-info">
+            <div class="cart-item-name font-subheading"></div>
+            <div class="cart-item-seller"></div>
+
+            <div class="cart-item-quantity-wrapper">
+                <button class="qty-minus">-</button>
+                <span class="cart-item-quantity">1</span>
+                <button class="qty-plus">+</button>
+            </div>
+        </div>
+
+        <div class="cart-item-price">
+            <div class="cart-item-price-value"></div>
+            <div class="cart-item-subtotal"></div>
+            <button class="cart-item-remove">✕</button>
+        </div>
+    </div>
+</template>
+
+</body>
+</html>

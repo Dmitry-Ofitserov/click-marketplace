@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Клик | Товар</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="css/product.css">
+        <script src="Components/header.js" type="text/javascript" defer></script>
+        <script src="Components/footer.js" type="text/javascript" defer></script>
+        <script type="module" src="js/database.js"></script>
+        <script type="module" src="js/product.js"></script>
+    </head>
+    <body>
+        <header-component></header-component>
+        <main>
+            <div class="product-information">
+                <div class="image-gallery common-container">
+                    <div class="image-gallery__image-previews">
+                    </div>
+                    <div class="image-gallery__main-image-container">
+                        <img class="image-gallery__main-image" src="" alt="" onerror="this.src='images/placeholder.png'">
+                        <div class="image-gallery__click-area image-gallery__click-area--left" onclick=""></div>
+                        <div class="image-gallery__click-area image-gallery__click-area--right" onclick=""></div>
+                    </div>
+                </div>
+
+                <div class="product-specs common-container">
+                    <p class="font-subheading">Характеристики</p>
+                </div>
+
+                <div class="right-column">
+                    <div class="product-purchase common-container">
+                        <p class="product-purchase__name font-heading"></p>
+
+                        <div class="product-purchase__row">
+                            <span class="product-purchase__price font-heading"></span>
+                            <div class="product-purchase__rating interactable-element">
+                                <span class="product-rating__value font-heading"></span>
+                                <span class="product-rating__count font-heading"></span>
+                                <span class="product-rating__sales font-heading"></span>
+                            </div>
+                        </div>
+
+                        <div class="product-purchase__row">
+                            <button class="product-purchase__cart-btn primary-element"></button>
+                            <button class="product-purchase__favourite-btn common-element">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M440-501Zm0 381L313-234q-72-65-123.5-116t-85-96q-33.5-45-49-87T40-621q0-94 63-156.5T260-840q52 0 99 22t81 62q34-40 81-62t99-22q81 0 136 45.5T831-680h-85q-18-40-53-60t-73-20q-51 0-88 27.5T463-660h-46q-31-45-70.5-72.5T260-760q-57 0-98.5 39.5T120-621q0 33 14 67t50 78.5q36 44.5 98 104T440-228q26-23 61-53t56-50l9 9 19.5 19.5L605-283l9 9q-22 20-56 49.5T498-172l-58 52Zm280-160v-120H600v-80h120v-120h80v120h120v80H800v120h-80Z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-description-container common-container">
+                        <p class="font-subheading">Описание</p>
+                        <span class="product-description"></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="seller-section common-container">
+                <div class="seller-section__information">
+                    <p class="seller-section__heading font-subheading">Информация о продавце</p>
+                    <p class="seller-section__name font-subheading"></p>
+                    <div class="seller-section__rating">
+                        <div class="seller-section__rating-row">
+                            <span class="seller-section__rating-name">Средняя оценка</span>
+                            <span class="seller-section__rating-value">⭐ 4.8</span>
+                        </div>
+                        <div class="seller-section__rating-row">
+                            <span class="seller-section__rating-name">Всего отзывов</span>
+                            <span class="seller-section__rating-value">💬 245</span>
+                        </div>
+                        <div class="seller-section__rating-row">
+                            <span class="seller-section__rating-name">Общие продажи</span>
+                            <span class="seller-section__rating-value">🛒 1,245</span>
+                        </div>
+                    </div>
+                    <span class="seller-section__products-count"></span>
+                </div>
+
+                <div class="seller-section__products">
+                </div>
+            </div>
+            <div class="add-review-container common-container" id="add-review-container" style="display: none;">
+                <p class="font-subheading">Оставить отзыв</p>
+                <form id="add-review-form" class="add-review-form">
+                    <div class="review-form__ratings">
+                        <div class="review-form__rating-group">
+                            <label class="review-form__rating-label">Общая оценка</label>
+                            <div class="star-rating-input" data-criteria="overall">
+                                <div class="star-rating-input__stars">
+                                    <span class="star" data-value="1">★</span>
+                                    <span class="star" data-value="2">★</span>
+                                    <span class="star" data-value="3">★</span>
+                                    <span class="star" data-value="4">★</span>
+                                    <span class="star" data-value="5">★</span>
+                                </div>
+                                <span class="star-rating-input__value">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-form__rating-group">
+                            <label class="review-form__rating-label">Доставка</label>
+                            <div class="star-rating-input" data-criteria="delivery">
+                                <div class="star-rating-input__stars">
+                                    <span class="star" data-value="1">★</span>
+                                    <span class="star" data-value="2">★</span>
+                                    <span class="star" data-value="3">★</span>
+                                    <span class="star" data-value="4">★</span>
+                                    <span class="star" data-value="5">★</span>
+                                </div>
+                                <span class="star-rating-input__value">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-form__rating-group">
+                            <label class="review-form__rating-label">Удобство использования</label>
+                            <div class="star-rating-input" data-criteria="easeOfUse">
+                                <div class="star-rating-input__stars">
+                                    <span class="star" data-value="1">★</span>
+                                    <span class="star" data-value="2">★</span>
+                                    <span class="star" data-value="3">★</span>
+                                    <span class="star" data-value="4">★</span>
+                                    <span class="star" data-value="5">★</span>
+                                </div>
+                                <span class="star-rating-input__value">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-form__rating-group">
+                            <label class="review-form__rating-label">Соотношение цена/качество</label>
+                            <div class="star-rating-input" data-criteria="quality">
+                                <div class="star-rating-input__stars">
+                                    <span class="star" data-value="1">★</span>
+                                    <span class="star" data-value="2">★</span>
+                                    <span class="star" data-value="3">★</span>
+                                    <span class="star" data-value="4">★</span>
+                                    <span class="star" data-value="5">★</span>
+                                </div>
+                                <span class="star-rating-input__value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-form__textarea-group">
+                        <label for="review-text" class="review-form__textarea-label">Текст отзыва *</label>
+                        <textarea id="review-text" name="text" class="review-form__textarea" 
+                                  rows="4" required placeholder="Напишите ваш отзыв о товаре..."></textarea>
+                        <span class="review-form__char-count">0/1000</span>
+                    </div>
+                    
+                    <div class="review-form__actions">
+                        <button type="submit" class="review-form__submit primary-element">Опубликовать отзыв</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="reviews-header common-container">
+                <p class="font-subheading">Отзывы</p>
+                <div class="reviews-header__ratings">
+                    <div class="reviews-header__main-rating-container">
+                        <div class="reviews-header__main-rating">
+                            <span class="reviews-header__rating-title">Общий рейтинг</span>
+                        </div>
+                        <div class="rating-distribution">
+                        </div>
+                    </div>
+                    <div class="reviews-header__additional-rating">
+                        <span class="reviews-header__rating-title">Доставка</span>
+                    </div>
+                    <div class="reviews-header__additional-rating">
+                        <span class="reviews-header__rating-title">Удобство использования</span>
+                    </div>
+                    <div class="reviews-header__additional-rating">
+                        <span class="reviews-header__rating-title">Соотношение цена/качество</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews">
+            </div>
+            <footer-component></footer-component>
+        </main>
+
+        <template id="product-card-template">
+            <div class="product-card interactable-element">
+                <div class="product-card__image-container">
+                    <img class="product-card__image" src="" alt="" onerror="this.src='images/placeholder.png'">
+                    <div class="product-rating-overlay interactable-element">
+                        <span class="product-rating__star">⭐</span>
+                        <span class="product-rating__value"></span>
+                        <span class="product-rating__star">💬</span>
+                        <span class="product-rating__count"></span>
+                    </div>
+                </div>
+                
+                <div class="product-card__content">
+                    <div class="product-card__row product-card__header">
+                        <span class="product-card__price font-heading"></span>
+                        <button class="product-card__cart-btn primary-element"></button>
+                    </div>
+
+                    <p class="product-card__name font-subheading"></p>
+                </div>
+            </div>
+        </template>
+
+        <template id="review-card-template">
+            <div class="review-card common-container">
+                    <div class="review-card__header">
+                        <div class="review-card__user-information">
+                            <div class="review-card__user-account">
+                                <div class="review-card__user-photo-container">
+                                    <img class="review-card__user-photo">
+                                </div>
+                                <span class="review-card__user-name"></span>
+                            </div>
+
+                            <div class="review-card__user-purchase-stats">
+                                <div class="review-card__user-purchase-stat">
+                                    <span class="review-card__rating-value"></span>
+                                </div>
+                                <div class="review-card__user-purchase-stat">
+                                    <span class="review-card__rating-value"></span>
+                                </div>
+                            </div>
+
+                            <div class="review-card__review-date-container">
+                                <span class="review-card__review-date"></span>
+                            </div>
+                        </div>
+
+                        <div class="review-card__ratings">
+                            <div class="review-card__main-rating">
+                                <span class="review-card__rating-name">Общая оценка</span>
+                                <span class="review-card__rating-value"></span>
+                            </div>
+
+                            <div class="review-card__main-rating">
+                                <span class="review-card__rating-name">Доставка</span>
+                                <span class="review-card__rating-value"></span>
+                            </div>
+
+                            <div class="review-card__main-rating">
+                                <span class="review-card__rating-name">Удобство</span>
+                                <span class="review-card__rating-value"></span>
+                            </div>
+
+                            <div class="review-card__main-rating">
+                                <span class="review-card__rating-name">Цена/качество</span>
+                                <span class="review-card__rating-value"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="review-card__review-text-container">
+                    <span class="review-card__review-text"></span>
+                </div>
+            </div>
+        </template>
+    </body>
+</html>

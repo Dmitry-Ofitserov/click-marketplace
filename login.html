@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клик | Вход</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/login.js" type="module" defer></script>
+    <script src="js/database.js" type="module" defer></script>
+</head>
+<body>
+    <div class="multi-tab-login common-container">
+        <div class="multi-tab-login__logo-wrapper">
+            <svg width="100" height="50" viewBox="0 0 620 316" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M128.077 11.6189L123.331 0.0361294L336.38 220.777L205.249 199.882L126.62 306.756L123.307 0L128.077 11.6189Z" fill="url(#paint0_linear_0_1)"/>
+                <path d="M31 116.936L71.2451 61.1598C73.1249 58.5548 76.142 57.0113 79.3545 57.0113H91.0254C96.5481 57.0114 101.025 61.4945 101.025 67.0172C101.025 69.1178 100.364 71.1673 99.1348 72.8707L39.8535 155.028L101.098 232.808C104.514 237.147 103.767 243.435 99.4277 246.852L93.4111 251.589C89.072 255.006 82.7848 254.258 79.3682 249.919L31 188.492V240.011H0V57.0113H31V116.936Z" fill="#4096DD"/>
+                <path d="M547 117.936L587.245 62.1598C589.125 59.5548 592.142 58.0113 595.354 58.0113H607.025C612.548 58.0114 617.025 62.4945 617.025 68.0172C617.025 70.1178 616.364 72.1673 615.135 73.8707L555.854 156.028L617.098 233.808C620.514 238.147 619.767 244.435 615.428 247.852L609.411 252.589C605.072 256.006 598.785 255.258 595.368 250.919L547 189.492V241.011H516V58.0113H547V117.936Z" fill="#3DBCED"/>
+                <path d="M490.463 258.011H460.463V116.084L377.614 265.293L349.5 315.925V58.0113C364.471 58.0113 379.441 58.011 379.5 58.0113V200.096L462.349 50.8893L490.463 0.256466V258.011Z" fill="#39A7EC"/>
+                <defs>
+                <linearGradient id="paint0_linear_0_1" x1="113.624" y1="-12.0053" x2="221.73" y2="250.59" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#59F4D3"/>
+                <stop offset="0.509643" stop-color="#36ADF3"/>
+                <stop offset="1" stop-color="#604490"/>
+                </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="multi-tab-login__tabs">
+            <button class="multi-tab-login__tab interactable-element" data-tab="1">Регистрация</button>
+            <button class="multi-tab-login__tab common-element" data-tab="2">Вход</button>
+        </div>
+
+        <div id="signup-form" class="multi-tab-login__form-wrapper multi-tab-login__form-wrapper--active" data-tab="1">
+            <form class="multi-tab-login__form" novalidate>
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="signup-name">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>
+                        </label>
+                        <input type="text" class="multi-tab-login__input" name="name" id="signup-name" placeholder="Логин">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="signup-name-error"></span>
+                </div>
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="signup-email">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280 320-200v-80L480-520 160-720v80l320 200Z"/></svg>
+                        </label>
+                        <input type="email" class="multi-tab-login__input" name="email" id="signup-email" placeholder="Почта">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="signup-email-error"></span>
+                </div>
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="signup-password">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+                        </label>
+                        <input type="password" class="multi-tab-login__input" name="password" id="signup-password" placeholder="Пароль">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="signup-password-error"></span>
+                </div>
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="signup-repeat-password">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M480-280q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>
+                        </label>
+                        <input type="password" class="multi-tab-login__input" name="repeat-password" id="signup-repeat-password" placeholder="Повторите пароль">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="signup-repeat-password-error"></span>
+                </div>
+                <button class="multi-tab-login__submit-button font-subheading primary-element" type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+
+        <div id="login-form" class="multi-tab-login__form-wrapper" data-tab="2">
+            <form class="multi-tab-login__form">
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="login-name">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>
+                        </label>
+                        <input type="text" class="multi-tab-login__input" name="name" id="login-name" placeholder="логин">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="login-name-error"></span>
+                </div>
+                <div class="multi-tab-login__field-wrapper">
+                    <div class="multi-tab-login__input-wrapper interactable-element">
+                        <label class="multi-tab-login__label" for="login-password">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+                        </label>
+                        <input type="password" class="multi-tab-login__input" name="password" id="login-password" placeholder="Пароль">
+                    </div>
+                    <span class="multi-tab-login__error font-muted" id="login-password-error"></span>
+                </div>
+                <button class="multi-tab-login__submit-button font-subheading primary-element" type="submit">Войти</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

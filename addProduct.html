@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Клик | Добавить товар</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="css/addProduct.css">
+        <script src="Components/header.js" type="text/javascript" defer></script>
+        <script src="Components/footer.js" type="text/javascript" defer></script>
+        <script src="js/database.js" type="module" defer></script>
+        <script src="js/addProduct.js" type="module" defer></script>
+    </head>
+    <body>
+        <header-component></header-component>
+        <main>
+            <p class="add-product__title font-heading">Страница добавления нового товара</p>
+            <div class="add-product-page">
+                <div class="add-product-container common-container">
+                    
+                    <form id="add-product-form" class="add-product-form">
+                        
+                        <div class="form-section common-container">
+                            <p class="form-section__title font-subheading">Основная информация</p>
+                            
+                            <div class="form-group">
+                                <label for="product-name" class="form-label">Название товара *</label>
+                                <input type="text" id="product-name" name="name" class="form-input" required 
+                                       placeholder="Например: Смартфон Samsung Galaxy S23">
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-category" class="form-label">Категория *</label>
+                                <select id="product-category" name="categoryId" class="form-select" required>
+                                    <option value="">Выберите категорию</option>
+                                    
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-description" class="form-label">Описание товара *</label>
+                                <textarea id="product-description" name="description" class="form-textarea" 
+                                          rows="4" required placeholder="Подробное описание товара..."></textarea>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="form-section common-container">
+                            <p class="form-section__title font-subheading">Изображения товара</p>
+                            <p class="form-section__subtitle">Загрузите до 5 изображений товара. Первое изображение будет основным.</p>
+                            
+                            <div class="image-upload-container">
+                                <div class="image-upload-area" id="image-upload-area">
+                                    <div class="image-upload__placeholder" id="image-upload-placeholder">
+                                        <span class="image-upload__icon">📷</span>
+                                        <span class="image-upload__text">Перетащите изображения сюда или нажмите для загрузки</span>
+                                        <span class="image-upload__hint">Поддерживаются JPG, PNG до 5 МБ</span>
+                                    </div>
+                                    <input type="file" id="image-upload-input" accept="image/*" multiple style="display: none;">
+                                </div>
+                                
+                                <div class="image-preview-grid" id="image-preview-grid">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="form-section common-container">
+                            <p class="form-section__title font-subheading">Цена и доставка</p>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-price" class="form-label">Цена (₽) *</label>
+                                    <div class="price-input-container">
+                                        <input type="number" id="product-price" name="price" class="form-input price-input" 
+                                               min="1" max="10000000" step="0.01" required placeholder="9999.99">
+                                        <span class="price-input__suffix">₽</span>
+                                    </div>
+                                    <div class="error-message"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="delivery-time" class="form-label">Срок доставки (дней) *</label>
+                                    <input type="number" id="delivery-time" name="delivery_time" class="form-input" 
+                                           min="1" max="365" required placeholder="7">
+                                    <div class="error-message"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="form-section common-container">
+                            <p class="form-section__title font-subheading">Характеристики</p>
+                            <p class="form-section__subtitle">Укажите характеристики товара. Поля зависят от выбранной категории.</p>
+                            
+                            <div class="specifications-container" id="specifications-container">
+                                
+                                <div class="specifications-placeholder" id="specifications-placeholder">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">📋</span>
+                                        <span class="placeholder-text">Выберите категорию товара, чтобы увидеть характеристики</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="form-actions common-container">
+                            <button type="button" class="form-button form-button--secondary secondary-element" onclick="window.location.href='user.html'">
+                                Отмена
+                            </button>
+                            <button type="submit" class="form-button form-button--primary primary-element" id="submit-button">
+                                <span class="submit-button__text">Добавить товар</span>
+                                <div class="submit-button__loader" style="display: none;"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <footer-component></footer-component>
+        </main>
+        
+        
+        <template id="image-preview-template">
+            <div class="image-preview-card">
+                <div class="image-preview-container">
+                    <img class="image-preview" src="" alt="Превью">
+                    <button type="button" class="image-preview__remove" data-index="">
+                        ✕
+                    </button>
+                    <div class="image-preview__order-badge">
+                        <span class="order-number"></span>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        
+        <template id="spec-field-template">
+            <div class="spec-field">
+                <label class="spec-field__label"></label>
+                <div class="spec-field__input-container">
+                    
+                </div>
+            </div>
+        </template>
+    </body>
+</html>

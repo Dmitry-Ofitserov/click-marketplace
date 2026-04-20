@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клик | Каталог</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <script src="Components/header.js" type="text/javascript" defer></script>
+    <script src="Components/footer.js" type="text/javascript" defer></script>
+    <script src="js/database.js" type="module" defer></script>
+    <script src="js/catalog.js" type="module" defer></script>
+</head>
+<body>
+    <header-component></header-component>
+    <main class="catalog-page">
+        <div class="catalog-container common-container">
+            <h1 class="catalog-title font-heading">Каталог товаров</h1>
+            
+            <div class="category-tree" id="category-tree">
+            </div>
+        </div>
+        <footer-component></footer-component>
+    </main>
+    
+    <template id="category-item-template">
+        <div class="category-item">
+            <div class="category-header">
+                <span class="category-arrow">▶</span>
+                <span class="category-name"></span>
+                <span class="category-count"></span>
+            </div>
+            <div class="category-children">
+            </div>
+        </div>
+    </template>
+</body>
+</html>
