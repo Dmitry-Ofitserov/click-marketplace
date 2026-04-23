@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Клик | Личный кабинет</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="css/account.css">
+        <script src="Components/header.js" type="text/javascript" defer></script>
+        <script src="Components/footer.js" type="text/javascript" defer></script>
+        <script src="js/database.js" type="module" defer></script>
+        <script src="js/account.js" type="module" defer></script>
+    </head>
+    <body>
+        <header-component></header-component>
+        <main class="user-page">
+            <h1 class="user-profile__title">Профиль пользователя</h1>
+            <div class="user-profile common-container">
+                <div class="user-profile__info">
+                    <div class="user-profile__photo-container">
+                        <img class="user-profile__photo" src="" alt="Фото профиля" onerror="this.src='images/placeholder.png'">
+                    </div>
+                    <div class="user-profile__details">
+
+                        <p class="user-profile__name font-heading"></p>
+                        <div class="user-profile__stats">
+                            <span class="user-profile__stat">
+                                <span class="user-profile__stat-icon">🛒</span>
+                                <span class="user-profile__stat-value" id="bought-count">0</span>
+                                <span class="user-profile__stat-label">покупок</span>
+                            </span>
+                            <span class="user-profile__stat">
+                                <span class="user-profile__stat-icon">💬</span>
+                                <span class="user-profile__stat-value" id="reviews-count">0</span>
+                                <span class="user-profile__stat-label">отзывов</span>
+                            </span>
+                            <span class="user-profile__stat">
+                                <span class="user-profile__stat-icon">⭐</span>
+                                <span class="user-profile__stat-value" id="favorites-count">0</span>
+                                <span class="user-profile__stat-label">в избранном</span>
+                            </span>
+                        </div>
+                        <a href="editProfile.html" class="user-profile__edit-link">
+                            ✏️ Редактировать профиль
+                        </a>
+                    </div>
+                    <div class="user-profile__logout-button-container">
+                        <button class="user-profile__logout-button">Выйти</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <section class="user-section common-container">
+                <div class="user-section__header">
+                    <h2 class="user-section__title font-subheading">Избранное</h2>
+                </div>
+                <div class="user-section__products" id="favourite-products">
+                    
+                </div>
+            </section>
+
+            
+            <section class="user-section common-container">
+                <div class="user-section__header">
+                    <h2 class="user-section__title font-subheading">Купленные товары</h2>
+                </div>
+                <div class="user-section__products" id="bought-products">
+                    
+                </div>
+            </section>
+
+            
+            <section class="user-section common-container">
+                <div class="user-section__header">
+                    <h2 class="user-section__title font-subheading">Мои товары</h2>
+                    <a href="addProduct.html" class="user-section__add-btn primary-element">
+                        + Добавить товар
+                    </a>
+                </div>
+                <div class="user-section__products" id="selling-products">
+                    
+                </div>
+            </section>
+            <footer-component></footer-component>
+        </main>
+
+        
+        <template id="product-card-template">
+            <div class="product-card interactable-element">
+                <div class="product-card__image-container">
+                    <img class="product-card__image" src="" alt="" onerror="this.src='images/placeholder.png'">
+                    <div class="product-rating-overlay interactable-element">
+                        <span class="product-rating__star">⭐</span>
+                        <span class="product-rating__value"></span>
+                        <span class="product-rating__star">💬</span>
+                        <span class="product-rating__count"></span>
+                    </div>
+                </div>
+                
+                <div class="product-card__content">
+                    <div class="product-card__row product-card__header">
+                        <span class="product-card__price font-heading"></span>
+                        <button class="product-card__cart-btn primary-element"></button>
+                    </div>
+
+                    <p class="product-card__name font-subheading"></p>
+                </div>
+            </div>
+        </template>
+    </body>
+</html>

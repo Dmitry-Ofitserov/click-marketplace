@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Клик!</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="css/home.css">
+        <script src="Components/header.js" type="text/javascript" defer></script>
+        <script src="Components/footer.js" type="text/javascript" defer></script>
+        <script type="module" src="js/database.js"></script>
+        <script type="module" src="js/home.js"></script>
+    </head>
+    <body>
+        <header-component></header-component>
+        <main>
+            <h1>Клик — Маркетплейс товаров у дома</h1>
+            <div class="sections-container">
+                <div class="top-row">
+                    <section class="products-section products-section--popular-categories common-container">
+                        <h2 class="products-section__heading font-heading">Клик | Популярные категории</h2>
+                        <div class="products-section__products-list" id="popular-categories-container">
+                        </div>
+                    </section>
+
+                    <section class="products-section products-section--viewed-products common-container">
+                        <h2 class="products-section__heading font-heading">Клик | Последние просмотренные товары</h2>
+                        <div class="products-section__products-list" id="viewed-products-container">
+                        </div>
+                    </section>
+                </div>
+                <section class="products-section common-container">
+                    <h2 class="products-section__heading font-heading">Клик | Товары для вас</h2>
+                    <div class="products-section__products-list" id="recommended-products-container">
+                    </div>
+                </section>
+            </div>
+            <footer-component></footer-component>
+        </main>
+
+        <template id="category-card-template">
+            <div class="category-card interactable-element">
+                <p class="category-card__name font-subheading"></p>
+                <div class="category-card__products-container">
+
+                </div>
+            </div>
+        </template>
+
+        <template id="product-card-template">
+            <a class="product-card interactable-element">
+                <div class="product-card__image-container">
+                    <img class="product-card__image" src="" alt="" onerror="this.src='images/placeholder.png'">
+                    <div class="product-rating-overlay interactable-element">
+                        <span class="product-rating__star">⭐</span>
+                        <span class="product-rating__value"></span>
+                        <span class="product-rating__star">💬</span>
+                        <span class="product-rating__count"></span>
+                    </div>
+                </div>
+                
+                <div class="product-card__content">
+                    <div class="product-card__row product-card__header">
+                        <span class="product-card__price font-heading"></span>
+                        <button class="product-card__cart-btn primary-element"></button>
+                    </div>
+
+                    <p class="product-card__name font-subheading"></p>
+                </div>
+            </a>
+        </template>
+    </body>
+</html>

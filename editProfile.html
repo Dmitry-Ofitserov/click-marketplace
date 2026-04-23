@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клик | Редактирование профиля</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="Components/header.js" defer></script>
+    <script type="module" src="js/database.js"></script>
+
+    <style>
+        .edit-page {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 48px 20px 80px;
+        }
+
+        .edit-title {
+            font: var(--font-heading);
+            margin-bottom: 32px;
+        }
+
+        .edit-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font: var(--font-content);
+            color: var(--text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font: var(--font-content);
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font: var(--font-content);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+<header-component></header-component>
+
+<main class="edit-page">
+    <h1 class="edit-title">Редактирование профиля</h1>
+
+    <div class="edit-card">
+        <form id="edit-form">
+            
+            <div class="form-group">
+                <label class="form-label">Фото профиля</label>
+                <img id="photo-preview" class="photo-preview" src="images/user-placeholder.png">
+                <input type="file" id="photo-input" accept="image/*">
+            </div>
+
+            
+            <div class="form-group">
+                <label class="form-label" for="username-input">Имя пользователя</label>
+                <input type="text" id="username-input" class="form-input" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='account.html'">
+                    Отмена
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer-component></footer-component>
+
+<script type="module">
+import { db } from './js/database.js';
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const userJson = sessionStorage.getItem('currentUser');
+    if (!userJson) {
+        window.location.href = 'login.html';
+        return;
+    }
+    const user = JSON.parse(userJson);
+    console.log("Editing user:", user);
+
+    const nameInput = document.getElementById('username-input');
+    const photoPreview = document.getElementById('photo-preview');
+    const photoInput = document.getElementById('photo-input');
+
+    nameInput.value = user.username || user.name;
+
+    if (user.photo) {
+        photoPreview.src = `images/${user.photo}`;
+    }
+
+    // Preview when a new file is selected
+    photoInput.addEventListener('change', () => {
+        const file = photoInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            photoPreview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    const form = document.getElementById('edit-form');
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const newUsername = nameInput.value.trim();
+        if (!newUsername) {
+            alert('Имя пользователя не может быть пустым');
+            return;
+        }
+
+        // 1. Update username
+        await db.users.update(user.id, { username: newUsername });
+
+        // 2. Upload new photo if selected
+        const photoFile = photoInput.files[0];
+        if (photoFile) {
+            const formData = new FormData();
+            formData.append('photo', photoFile);
+            const uploadRes = await fetch(`http://localhost:3000/api/users/${user.id}/upload`, {
+                method: 'POST',
+                body: formData
+            });
+            if (!uploadRes.ok) {
+                console.error('Photo upload failed');
+                alert('Не удалось загрузить фото');
+                return;
+            }
+            const uploadResult = await uploadRes.json();
+            console.log('Photo uploaded:', uploadResult.photo);
+        }
+
+        // 3. Refresh user data in sessionStorage
+        const freshUser = await db.users.getById(user.id);
+        sessionStorage.setItem('currentUser', JSON.stringify(freshUser));
+
+        // 4. Redirect to account page
+        window.location.href = 'account.html';
+    });
+});
+</script>
+</body>
+</html>
