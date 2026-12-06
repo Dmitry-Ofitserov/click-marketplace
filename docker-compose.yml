@@ -1,0 +1,35 @@
+# Deploy: docker compose up -d --build
+# Fresh re-seed (wipes DB volume): docker compose down -v && docker compose up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "12345"
+      POSTGRES_DB: Marketplace
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Marketplace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: "12345"
+      PGDATABASE: Marketplace
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

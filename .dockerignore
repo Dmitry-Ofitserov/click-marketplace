@@ -1,0 +1,7 @@
+node_modules
+screenshots
+MarketplaceApi
+db
+.claude
+*.md
+.gitignore

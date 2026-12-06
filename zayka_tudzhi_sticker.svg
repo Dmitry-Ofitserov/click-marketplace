@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- sticker base -->
+  <rect x="16" y="16" width="480" height="480" rx="64" fill="#FFFFFF"/>
+  <rect x="40" y="40" width="432" height="432" rx="56" fill="#FFE9F0"/>
+
+  <!-- sparkles -->
+  <g fill="#FFC9DA">
+    <path d="M96 110 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z"/>
+    <path d="M416 120 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/>
+    <path d="M110 420 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z"/>
+    <path d="M404 400 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z"/>
+  </g>
+
+  <!-- ears -->
+  <g>
+    <ellipse cx="196" cy="130" rx="36" ry="85" fill="#FFFFFF" transform="rotate(-12 196 130)"/>
+    <ellipse cx="196" cy="135" rx="18" ry="60" fill="#FFB6C1" transform="rotate(-12 196 130)"/>
+    <ellipse cx="316" cy="130" rx="36" ry="85" fill="#FFFFFF" transform="rotate(12 316 130)"/>
+    <ellipse cx="316" cy="135" rx="18" ry="60" fill="#FFB6C1" transform="rotate(12 316 130)"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="256" cy="310" r="125" fill="#FFFFFF"/>
+
+  <!-- eyes -->
+  <g>
+    <circle cx="212" cy="292" r="14" fill="#3B2C35"/>
+    <circle cx="300" cy="292" r="14" fill="#3B2C35"/>
+    <circle cx="217" cy="287" r="5" fill="#FFFFFF"/>
+    <circle cx="305" cy="287" r="5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- blush -->
+  <circle cx="172" cy="336" r="20" fill="#FFB6C1" opacity="0.65"/>
+  <circle cx="340" cy="336" r="20" fill="#FFB6C1" opacity="0.65"/>
+
+  <!-- nose + mouth -->
+  <ellipse cx="256" cy="322" rx="10" ry="8" fill="#F06292"/>
+  <path d="M256 330 v10 M256 340 q-12 12 -24 2 M256 340 q12 12 24 2"
+        stroke="#3B2C35" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- paws -->
+  <circle cx="196" cy="415" r="32" fill="#FFFFFF" stroke="#F3D9E1" stroke-width="3"/>
+  <circle cx="316" cy="415" r="32" fill="#FFFFFF" stroke="#F3D9E1" stroke-width="3"/>
+
+  <!-- text -->
+  <text x="256" y="486" text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="bold"
+        fill="#D6336C">туджи</text>
+</svg>
